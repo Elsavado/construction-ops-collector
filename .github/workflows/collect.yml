@@ -36,6 +36,11 @@ on:
         type: boolean
         default: false
 
+# Endless loop: while repository variable LOOP is 'true', each manual run re-dispatches itself when it
+# finishes (job next). Stop it with: gh variable set LOOP -b false
+permissions:
+  contents: read
+
 env:
   REMOTE: "pax:Construction Operations Research"
   PYTHONUNBUFFERED: "1"
@@ -121,3 +126,24 @@ jobs:
           budget=$(cat budget.txt)
           flag=$([ "$LIVE" = "true" ] && echo --live || echo "--months 2")
           python -m collector --sources company --state state/company.json --budget-gb "$budget" --minutes "${{ inputs.minutes || 320 }}"             --months "${{ inputs.months || '120' }}" --scale "${{ inputs.scale || '2' }}"             --detail "${{ inputs.detail || '1' }}" $flag
+
+  next:
+    # Re-dispatch this workflow after a manual run, so collection runs on until LOOP is set to false.
+    # Scheduled runs do not chain, so the cron never starts a second loop.
+    needs: [public, models]
+    if: always() && github.event_name == 'workflow_dispatch' && vars.LOOP == 'true' && inputs.dry_run != true
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PUB: ${{ inputs.public_sources || env.PUBLIC_DEFAULT }}
+          MOD: ${{ inputs.model_sources || env.MODELS_DEFAULT }}
+          MIN: ${{ inputs.minutes || '320' }}
+        run: |
+          for i in 1 2 3 4 5 6; do
+            gh workflow run collect.yml -R "${{ github.repository }}" --ref main               -f public_sources="$PUB" -f model_sources="$MOD" -f minutes="$MIN" && exit 0
+            sleep $((i * 30))
+          done
+          echo "could not start the next run" >> "$GITHUB_STEP_SUMMARY"; exit 1
