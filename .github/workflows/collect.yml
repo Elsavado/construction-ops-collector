@@ -11,7 +11,7 @@ on:
     inputs:
       public_sources:
         description: "public data sources (comma list, empty = skip)"
-        default: "documents,fsds,peers,contracts,ecfr,eurostat,crawl,onet,caselaw,ocw,uci,kaggle_named,huggingface,kaggle,knowledge,techdocs,wikipedia,books,videos,stackexchange,records,eol,ghrepos,notebooks,apps,zenodo,opendata"
+        default: "documents,fsds,peers,contracts,ecfr,eurostat,crawl,onet,caselaw,ocw,uci,kaggle_named,huggingface,kaggle,knowledge,techdocs,wikipedia,books,videos,stackexchange,records,eol,ghrepos,notebooks,apps,zenodo,opendata,sitevideos"
       model_sources:
         description: "3D / CAD / BIM sources (comma list, empty = skip)"
         default: "archmodels,archimages,curated,polyhaven,ghmodels,objaverse,caddatasets"
@@ -39,7 +39,7 @@ on:
 env:
   REMOTE: "pax:Construction Operations Research"
   PYTHONUNBUFFERED: "1"
-  PUBLIC_DEFAULT: "documents,fsds,peers,contracts,ecfr,eurostat,crawl,onet,caselaw,ocw,uci,kaggle_named,huggingface,kaggle,knowledge,techdocs,wikipedia,books,videos,stackexchange,records,eol,ghrepos,notebooks,apps,zenodo,opendata"
+  PUBLIC_DEFAULT: "documents,fsds,peers,contracts,ecfr,eurostat,crawl,onet,caselaw,ocw,uci,kaggle_named,huggingface,kaggle,knowledge,techdocs,wikipedia,books,videos,stackexchange,records,eol,ghrepos,notebooks,apps,zenodo,opendata,sitevideos"
   MODELS_DEFAULT: "archmodels,archimages,curated,polyhaven,ghmodels,objaverse,caddatasets"
 
 jobs:
