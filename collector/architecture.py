@@ -123,6 +123,22 @@ IMAGE_THEMES = {
         "Renders & Concepts": ["construction illustration", "construction site illustration", "building construction 3d render",
                                "construction blueprint", "isometric construction", "BIM model render"],
     },
+    "Construction Technology": {
+        "Photos": ["construction robot", "construction drone survey", "drone photography construction site",
+                   "laser scanning construction", "3D scanning building site", "BIM site", "digital twin building",
+                   "autonomous excavator", "construction exoskeleton", "wearable construction technology",
+                   "3D concrete printing", "robotic bricklaying", "construction IoT sensors", "prefabrication robot",
+                   "construction site tablet", "construction site safety technology", "tower crane sensor"],
+        "Renders & Concepts": ["construction technology illustration", "BIM model rendering", "digital twin render",
+                               "construction robot concept", "smart construction site concept"],
+    },
+    "Houses Built": {
+        "Photos": ["house under construction", "house being built", "newly built house", "new home construction site",
+                   "framed house before roof", "house foundation pouring", "completed house exterior", "finished new home",
+                   "house roof installation", "residential construction", "housing development construction",
+                   "new build estate houses", "house renovation construction"],
+        "Renders & Concepts": ["house construction stages illustration", "house build process diagram", "house construction 3d animation"],
+    },
 }
 CAP = 40 * 2 ** 20
 
