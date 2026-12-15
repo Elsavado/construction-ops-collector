@@ -36,7 +36,7 @@ on:
         type: boolean
         default: false
 
-# Endless loop: while repository variable LOOP is 'true', each manual run re-dispatches itself when it
+# Endless loop: unless repository variable LOOP is 'false', each manual run re-dispatches itself when it
 # finishes (job next). Stop it with: gh variable set LOOP -b false
 permissions:
   contents: read
@@ -131,7 +131,7 @@ jobs:
     # Re-dispatch this workflow after a manual run, so collection runs on until LOOP is set to false.
     # Scheduled runs do not chain, so the cron never starts a second loop.
     needs: [public, models]
-    if: always() && github.event_name == 'workflow_dispatch' && vars.LOOP == 'true' && inputs.dry_run != true
+    if: always() && github.event_name == 'workflow_dispatch' && vars.LOOP != 'false' && inputs.dry_run != true
     runs-on: ubuntu-latest
     permissions:
       actions: write

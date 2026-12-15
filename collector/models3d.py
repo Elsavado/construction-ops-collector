@@ -50,8 +50,12 @@ def _fetch_repo_files(s, sink, repo, branch, tree, dest_of, per_repo, max_mb):
         if not _download(s, url, max_mb * 2 ** 20, sink, rel):
             continue
         p = sink.path(rel)
-        with open(p, "rb") as fh:
-            head = fh.read(64)
+        try:  # the background uploader may already have moved the file to Drive
+            with open(p, "rb") as fh:
+                head = fh.read(64)
+        except FileNotFoundError:
+            got += 1
+            continue
         if head.startswith(LFS_PTR):  # pointer file: fetch the real content over it
             sink.pending -= os.path.getsize(p)
             sink.files -= 1
