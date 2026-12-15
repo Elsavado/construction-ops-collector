@@ -44,7 +44,7 @@ permissions:
 env:
   REMOTE: "pax:Construction Operations Research"
   PYTHONUNBUFFERED: "1"
-  PUBLIC_DEFAULT: "documents,fsds,peers,contracts,ecfr,eurostat,crawl,onet,caselaw,ocw,uci,kaggle_named,huggingface,kaggle,knowledge,techdocs,wikipedia,books,videos,stackexchange,records,eol,ghrepos,notebooks,apps,zenodo,opendata,sitevideos"
+  PUBLIC_DEFAULT: "spreadsheets,documents,fsds,peers,contracts,ecfr,eurostat,crawl,onet,caselaw,ocw,uci,kaggle_named,huggingface,kaggle,knowledge,techdocs,wikipedia,books,videos,stackexchange,records,eol,ghrepos,notebooks,apps,zenodo,opendata,sitevideos"
   MODELS_DEFAULT: "archmodels,archimages,curated,polyhaven,ghmodels,objaverse,caddatasets"
 
 jobs:
